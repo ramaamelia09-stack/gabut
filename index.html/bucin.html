@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Untuk Sebastio 💖</title>
+  <style>
+    :root{
+      --bg1:#ffdee9; /* soft pink */
+      --bg2:#b5fffc; /* mint */
+      --pink:#ff4d8d;
+      --rose:#ff6fa1;
+      --purple:#7b5cff;
+      --ink:#3b3b58;
+      --card:#ffffffcc;
+      --shadow: 0 10px 30px rgba(0,0,0,.12);
+      --radius: 22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--ink);
+      background: linear-gradient(135deg,var(--bg1),var(--bg2));
+      overflow-x:hidden;
+    }
+    .wrap{
+      min-height:100dvh;
+      display:grid;
+      place-items:center;
+      padding:28px;
+    }
+    .card{
+      width:min(860px,100%);
+      background:var(--card);
+      backdrop-filter: saturate(150%) blur(6px);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:28px;
+      position:relative;
+      overflow:hidden;
+    }
+    .glow{
+      position:absolute; inset:-50% auto auto -50%;
+      width:420px;height:420px;border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, #fff6, transparent 60%);
+      filter: blur(30px); pointer-events:none;
+      animation: float 8s ease-in-out infinite;
+    }
+    @keyframes float{50%{transform:translate(30px,20px)}100%{transform:translate(0,0)}}
+
+    h1{margin:0 0 6px;font-size:clamp(26px,4.5vw,44px)}
+    .lead{font-size:clamp(16px,2.5vw,20px);opacity:.9;margin-bottom:18px}
+
+    .big{
+      font-size:clamp(26px,6vw,54px);
+      font-weight:800;
+      color:var(--pink);
+      text-shadow:0 4px 12px rgba(255,77,141,.35);
+      margin:8px 0 16px;
+    }
+
+    .row{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 10px}
+    button{
+      appearance:none; border:0; cursor:pointer;
+      padding:12px 16px; border-radius:16px; font-weight:700; font-size:16px;
+      background:linear-gradient(180deg,#fff,#f7f7ff);
+      box-shadow: 0 2px 0 #eae9ff, 0 8px 20px rgba(0,0,0,.07);
+      color:#5b5b7a; transition: transform .06s ease, box-shadow .2s ease;
+    }
+    button:hover{transform:translateY(-1px)}
+    button:active{transform:translateY(1px)}
+    .btn-primary{background:linear-gradient(180deg,#ff7cb3,#ff4d8d); color:#fff}
+    .btn-yes{background:linear-gradient(180deg,#9cffcb,#33d69f); color:#114}
+    .btn-no{background:linear-gradient(180deg,#ffd7d7,#ff9b9b);}
+
+    .meter{
+      margin:14px 0 6px;
+      background:#f1f2ff; border-radius:999px; height:16px; position:relative; overflow:hidden;
+    }
+    .meter > i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--pink),var(--purple)); border-radius:999px; transition:width .25s ease}
+    .meter-label{font-size:13px; opacity:.8}
+
+    .typewriter{min-height:38px; font-size:18px}
+
+    .heart{position:fixed; font-size:18px; pointer-events:none; will-change:transform,opacity;}
+    .pop{
+      animation: pop .6s ease forwards;
+    }
+    @keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:scale(1);opacity:1}}
+
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#fff;color:#444;box-shadow:var(--shadow);font-weight:700}
+    .badge i{font-style:normal;color:var(--rose)}
+
+    .footer{margin-top:18px; font-size:13px; opacity:.8}
+
+    /* Modal */
+    .modal{position:fixed; inset:0; display:none; place-items:center; background:rgba(0,0,0,.4)}
+    .modal.show{display:grid}
+    .modal .panel{background:#fff;border-radius:18px; padding:22px; width:min(520px,90%); box-shadow:var(--shadow); text-align:center}
+
+    /* Mobile spacing */
+    @media (max-width:520px){ .row{gap:10px} button{padding:11px 14px; font-size:15px} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="glow"></div>
+      <h1>Hai, Sebastio! ✨</h1>
+      <p class="lead">Ada sesuatu yang pengen Amelia bilang…</p>
+      <div class="big">Aku sayang kamu! 💖</div>
+
+      <div class="row">
+        <button id="btnBukti" class="btn-primary">Pencet buat bukti 💘</button>
+        <button id="btnSeberapa">Seberapa sayang? 💞</button>
+        <button id="btnHold">Tekan & tahan buat charge cinta 🔋</button>
+      </div>
+
+      <div class="meter" aria-label="Love meter">
+        <i id="meterBar"></i>
+      </div>
+      <div class="meter-label"><span id="meterText">0%</span> full of love 💗</div>
+
+      <p class="typewriter" id="typewriter">&nbsp;</p>
+
+      <div class="row" style="margin-top:6px">
+        <span class="badge" id="tapCountBadge">❤️ 0x</span>
+        <span class="badge">Kode rahasia: <i>↑ ↑ ↓ ↓ ← → ← → B A</i></span>
+      </div>
+
+      <hr style="margin:18px 0;border:0;border-top:1px dashed #e9e7ff"/>
+
+      <p style="margin:10px 0 6px">Pertanyaan penting: Kamu sayang aku gak?</p>
+      <div class="row">
+        <button id="btnYes" class="btn-yes">Iya 🥰</button>
+        <button id="btnNo" class="btn-no">Enggak 🙈</button>
+      </div>
+
+      <div class="footer">Made with <span style="color:var(--rose)">♥</span> khusus untuk kamu.</div>
+    </div>
+  </div>
+
+  <!-- Modal Rahasia -->
+  <div class="modal" id="modal">
+    <div class="panel">
+      <h3>✨ Rahasia Cinta ✨</h3>
+      <p id="secretText">Kalau kamu baca ini, berarti kamu spesial banget 😚</p>
+      <div class="row" style="justify-content:center">
+        <button id="closeModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const btnBukti = document.getElementById('btnBukti');
+    const btnSeberapa = document.getElementById('btnSeberapa');
+    const btnHold = document.getElementById('btnHold');
+    const meterBar = document.getElementById('meterBar');
+    const meterText = document.getElementById('meterText');
+    const typewriter = document.getElementById('typewriter');
+    const tapBadge = document.getElementById('tapCountBadge');
+    const btnYes = document.getElementById('btnYes');
+    const btnNo = document.getElementById('btnNo');
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('closeModal');
+
+    let love = 0; // 0..100
+    let taps = 0;
+
+    function updateMeter(delta){
+      love = Math.max(0, Math.min(100, love + delta));
+      meterBar.style.width = love + '%';
+      meterText.textContent = Math.round(love) + '%';
+    }
+
+    function heartAt(x,y, emoji='💖'){
+      const h = document.createElement('div');
+      h.className = 'heart pop';
+      h.textContent = emoji;
+      h.style.left = (x - 10) + 'px';
+      h.style.top = (y - 10) + 'px';
+      const driftX = (Math.random()*2-1) * 120;
+      const driftY = 120 + Math.random()*80;
+      const rot = (Math.random()*2-1) * 40;
+      h.style.transition = 'transform 1.3s ease, opacity 1.3s ease';
+      document.body.appendChild(h);
+      requestAnimationFrame(()=>{
+        h.style.transform = `translate(${driftX}px, ${-driftY}px) rotate(${rot}deg) scale(${1+Math.random()*0.6})`;
+        h.style.opacity = '0';
+      });
+      setTimeout(()=>h.remove(), 1400);
+    }
+
+    function burstHearts(x,y, n=20){
+      const emojies = ['💖','💘','💝','💕','✨','💗'];
+      for(let i=0;i<n;i++){
+        const e = emojies[(Math.random()*emojies.length)|0];
+        heartAt(x + (Math.random()*40-20), y + (Math.random()*40-20), e);
+      }
+    }
+
+    btnBukti.addEventListener('click', (e)=>{
+      taps++; tapBadge.textContent = '❤️ ' + taps + 'x';
+      updateMeter(7 + Math.random()*5);
+      burstHearts(e.clientX, e.clientY, 24);
+      typeText(["Bukti nyata No. "+taps+": aku pilih kamu.",
+                "Jarak? Rewel? Sama-sama sibuk? Tetep sayang.",
+                "Kalo kangen, tinggal pencet lagi ya 😚"], true);
+    });
+
+    btnSeberapa.addEventListener('click', ()=>{
+      const bonus = love < 80 ? 15 : 5;
+      updateMeter(bonus);
+      typeText([`Seberapa? Ya sebanyak ${Math.min(100, Math.round(love))}% ++ tiap detik 🙈`,
+                "Dan bakal terus nambah ✨"], true);
+    });
+
+    // Hold-to-charge
+    let holdTimer = null;
+    function startHold(){
+      if(holdTimer) return;
+      holdTimer = setInterval(()=>{
+        updateMeter(1.5);
+      }, 70);
+    }
+    function endHold(){
+      clearInterval(holdTimer); holdTimer = null;
+    }
+    btnHold.addEventListener('mousedown', startHold);
+    btnHold.addEventListener('touchstart', (e)=>{e.preventDefault(); startHold();});
+    ['mouseup','mouseleave','touchend','touchcancel'].forEach(ev=>{
+      btnHold.addEventListener(ev, endHold);
+    });
+
+    // Typewriter effect
+    let twQueue = [];
+    let twActive = false;
+    function typeText(lines, replace=false){
+      if(replace) typewriter.textContent='';
+      twQueue.push(...lines);
+      if(!twActive) runType();
+    }
+    function runType(){
+      if(twQueue.length===0){twActive=false; return;}
+      twActive=true;
+      const text = twQueue.shift();
+      typewriter.textContent='';
+      let i=0; const id=setInterval(()=>{
+        typewriter.textContent = text.slice(0, ++i);
+        if(i>=text.length){clearInterval(id); setTimeout(runType, 450);} }, 22);
+    }
+
+    // Naughty NO button
+    const card = document.getElementById('card');
+    btnNo.addEventListener('mouseenter', moveNo);
+    btnNo.addEventListener('click', moveNo);
+    function moveNo(){
+      const rect = card.getBoundingClientRect();
+      const x = Math.random()*(rect.width - 120) + rect.left;
+      const y = Math.random()*(rect.height - 60) + rect.top;
+      btnNo.style.position='absolute';
+      btnNo.style.left = (x - rect.left) + 'px';
+      btnNo.style.top  = (y - rect.top) + 'px';
+    }
+
+    // YES button celebration
+    btnYes.addEventListener('click', (e)=>{
+      updateMeter(100);
+      burstHearts(e.clientX, e.clientY, 80);
+      confetti();
+      typeText(["Yay! Jawaban terbaik sepanjang masa! 🥳", "Terima kasih sudah jadi kebahagiaanku."], true);
+    });
+
+    // Simple confetti
+    function confetti(){
+      const colors = ['#ff4d8d','#7b5cff','#33d69f','#ffd166','#06d6a0','#ef476f'];
+      for(let i=0;i<120;i++){
+        const s = document.createElement('div');
+        const size = 6 + Math.random()*6;
+        s.style.position='fixed';
+        s.style.width=size+'px'; s.style.height=size+'px';
+        s.style.left=(Math.random()*100)+'vw'; s.style.top='-10px';
+        s.style.background=colors[(Math.random()*colors.length)|0];
+        s.style.transform=`rotate(${Math.random()*360}deg)`;
+        s.style.opacity='0.9';
+       s.style.borderRadius = Math.random() > .5 ? '3px' : '50%';
+        s.style.boxShadow='0 1px 3px rgba(0,0,0,.15)';
+        s.style.transition='transform 1.8s ease-out, top 1.8s ease-out, opacity 2s ease';
+        document.body.appendChild(s);
+        const drift = (Math.random()*2-1)*60;
+        const fall = 100 + Math.random()*100;
+        requestAnimationFrame(()=>{
+          s.style.top = fall+'vh';
+          s.style.transform = `translate(${drift}px, 0) rotate(${Math.random()*360}deg)`;
+          s.style.opacity = '0';
+        });
+        setTimeout(()=>s.remove(), 2200);
+      }
+    }
+
+    // Konami code easter egg → open modal with sweet reasons
+    const konami = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+    let pos = 0;
+    window.addEventListener('keydown', (e)=>{
+      const k = e.key.length===1 ? e.key.toLowerCase() : e.key;
+      if(k === konami[pos]){ pos++; if(pos===konami.length){ pos=0; openSecret(); } }
+      else{ pos = 0; }
+    });
+
+    function openSecret(){
+      const reasons = [
+        'Alasan #1: kamu bikin hariku lebih hangat ☀️',
+        'Alasan #2: tawa kamu nagih! 😂',
+        'Alasan #3: aku ngerasa aman kalo bareng kamu 🫶',
+        'Alasan #4: setiap hari ada alasan baru buat sayang kamu 💗'
+      ];
+      document.getElementById('secretText').textContent = reasons[(Math.random()*reasons.length)|0];
+      modal.classList.add('show');
+    }
+    closeModal.addEventListener('click', ()=> modal.classList.remove('show'));
+    modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.classList.remove('show'); });
+
+    // Ambient little hearts on click anywhere
+    window.addEventListener('click', (e)=>{
+      if(e.target.tagName.toLowerCase()==='button') return; // skip when button already handles
+      heartAt(e.clientX, e.clientY);
+    });
+
+    // Initial message
+    typeText([
+      'Psst… coba pencet tombolnya 👉',
+      'Atau tekan & tahan buat nge-charge cinta 💓',
+    ], true);
+  </script>
+</body>
+</html>
